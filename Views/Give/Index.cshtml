@@ -1,0 +1,104 @@
+﻿@model FaithConnect.Web.Models.ViewModels.GiveViewModel
+@{
+    ViewData["Title"] = "Give with Love - FaithConnect";
+}
+
+<div class="container py-4">
+    <h1 class="text-royal-blue fw-bold text-center mb-4">Give with Love 💖</h1>
+
+    <!-- Donation Form -->
+    <div class="faith-card mb-5">
+        <div class="card-body p-4">
+            <h3 class="text-royal-blue fw-bold mb-3">Support God's Work</h3>
+            <p class="text-muted fst-italic mb-4">
+                "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." - 2 Corinthians 9:7
+            </p>
+
+            <form method="post" action="/Give/ProcessDonation">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="Amount" class="form-label fw-bold text-royal-blue">Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-gold text-royal-blue">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </span>
+                                <input type="number" class="form-control" id="Amount" name="Amount"
+                                       step="0.01" min="1" placeholder="0.00" required>
+                            </div>
+                            <span asp-validation-for="NewDonation.Amount" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="Purpose" class="form-label fw-bold text-royal-blue">Purpose</label>
+                            <select class="form-select" id="Purpose" name="Purpose" required>
+                                <option value="Tithe">Tithe</option>
+                                <option value="Offering">Offering</option>
+                                <option value="Mission">Mission</option>
+                                <option value="Building Fund">Building Fund</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-faith w-100 py-3 mt-3">
+                    <i class="fas fa-credit-card me-2"></i>Give Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donation History -->
+    <div class="d-flex align-items-center mb-3">
+        <i class="fas fa-history text-royal-blue me-2 fs-5"></i>
+        <h3 class="text-royal-blue fw-bold mb-0">Donation History</h3>
+    </div>
+
+    @if (Model.Donations.Any())
+    {
+        foreach (var donation in Model.Donations)
+        {
+            <div class="faith-card mb-3">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="text-royal-blue fw-bold">
+                                @donation.Amount.ToString("C")
+                            </h4>
+                            <p class="text-muted mb-1">@donation.Purpose</p>
+                            <small class="text-muted">
+                                @donation.Timestamp.ToString("MMM dd, yyyy")
+                            </small>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <i class="fas fa-check-circle text-gold fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="faith-card text-center py-5">
+            <div class="fs-1 mb-3">📭</div>
+            <h4 class="text-royal-blue">No donation history</h4>
+            <p class="text-muted">Your donations will appear here</p>
+        </div>
+    }
+
+    <!-- View Full History Link -->
+    @if (Model.Donations.Any())
+    {
+        <div class="text-center mt-4">
+            <a href="/Give/History" class="btn btn-outline-royal-blue">
+                <i class="fas fa-list me-2"></i>View Full History
+            </a>
+        </div>
+    }
+</div>

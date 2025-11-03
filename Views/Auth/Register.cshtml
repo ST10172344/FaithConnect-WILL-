@@ -1,0 +1,191 @@
+﻿@model FaithConnect.Web.Models.ViewModels.RegisterModel
+@{
+    ViewData["Title"] = "Register - YolaH-Church";
+    Layout = "_Layout";
+}
+
+<style>
+    /* Register Page Specific Styles */
+    .register-page {
+        background: #000000 !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+        .register-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+            margin: 2rem auto;
+        }
+
+            .register-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+            }
+
+        .register-page .form-control {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .register-page .form-control:focus {
+                background: rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+                color: #ffffff;
+                outline: none;
+            }
+
+        .register-page .form-label {
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-page .btn-register {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+            .register-page .btn-register:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .register-page .alert-danger {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .register-page .alert-success {
+            background: rgba(100, 255, 100, 0.1);
+            border: 1px solid #51cf66;
+            color: #51cf66;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .register-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .register-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .register-page a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .register-page a:hover {
+                color: #ffed4a;
+                text-decoration: underline;
+            }
+
+        /* Override any container styles from layout */
+        .register-page .container {
+            background: transparent !important;
+            display: block !important;
+            min-height: auto !important;
+            align-items: normal !important;
+            justify-content: normal !important;
+        }
+</style>
+
+<div class="register-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="faith-card mt-5">
+                    <div class="card-body p-5">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <div class="fs-1 mb-3">🙏</div>
+                            <h1 class="h3 fw-bold text-gold">Join YolaH-Church Family</h1>
+                            <p class="text-light">Begin your spiritual journey with us</p>
+                        </div>
+
+                        <!-- Registration Form -->
+                        <form method="post">
+                            @Html.AntiForgeryToken()
+
+                            @if (ViewData.ModelState.IsValid == false)
+                            {
+                                <div class="alert alert-danger">
+                                    @Html.ValidationSummary(true)
+                                </div>
+                            }
+
+                            <div class="mb-3">
+                                <label for="Name" class="form-label">👤 Full Name</label>
+                                <input type="text" class="form-control" id="Name" name="Name"
+                                       value="@Model?.Name" required placeholder="Enter your blessed name">
+                                <span asp-validation-for="Name" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Email" class="form-label">📧 Email Address</label>
+                                <input type="email" class="form-control" id="Email" name="Email"
+                                       value="@Model?.Email" required placeholder="Enter your email for spiritual connection">
+                                <span asp-validation-for="Email" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Password" class="form-label">🔒 Sacred Password</label>
+                                <input type="password" class="form-control" id="Password" name="Password" required
+                                       placeholder="Create your spiritual password">
+                                <span asp-validation-for="Password" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ConfirmPassword" class="form-label">✅ Confirm Password</label>
+                                <input type="password" class="form-control" id="ConfirmPassword"
+                                       name="ConfirmPassword" required placeholder="Confirm your blessed password">
+                                <span asp-validation-for="ConfirmPassword" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <button type="submit" class="btn-register mb-3">
+                                🌟 Begin Spiritual Journey
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-light mb-0">
+                                    Already part of our family?
+                                    <a href="/Auth/Login" class="fw-bold">
+                                        Enter Sanctuary Here 🚀
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,161 @@
+﻿@model List<FaithConnect.Web.Models.Sermon>
+@{
+    ViewData["Title"] = "Manage Sermons - FaithConnect";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-royal-blue fw-bold">Manage Sermons 📖</h1>
+        <div class="btn-group">
+            <a href="/Sermons/Add" class="btn btn-faith">
+                <i class="fas fa-plus me-2"></i>Add New Sermon
+            </a>
+            <a href="/Sermons" class="btn btn-outline-royal-blue">
+                <i class="fas fa-eye me-2"></i>View Public Page
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-royal-blue">@Model.Count</div>
+                    <small class="text-muted">Total Sermons</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-success">@Model.Sum(s => s.ViewCount)</div>
+                    <small class="text-muted">Total Views</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-warning">@Model.Select(s => s.Series).Distinct().Count()</div>
+                    <small class="text-muted">Series</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-info">@Model.Select(s => s.Preacher).Distinct().Count()</div>
+                    <small class="text-muted">Preachers</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sermons Table -->
+    <div class="faith-card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="bg-light-blue">
+                            <tr>
+                                <th>Thumbnail</th>
+                                <th>Sermon Details</th>
+                                <th>Series</th>
+                                <th>Date</th>
+                                <th>Views</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var sermon in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(sermon.ThumbnailUrl))
+                                        {
+                                            <img src="@sermon.ThumbnailUrl" alt="@sermon.Title"
+                                                 class="rounded" style="width: 80px; height: 60px; object-fit: cover;">
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                                 style="width: 80px; height: 60px;">
+                                                <i class="fas fa-video text-muted"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <strong class="text-royal-blue d-block">@sermon.Title</strong>
+                                        <small class="text-muted">by @sermon.Preacher</small>
+                                        <br>
+                                        <small class="text-muted">@sermon.Duration</small>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(sermon.Series))
+                                        {
+                                            <span class="badge bg-light-blue text-royal-blue">@sermon.Series</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@sermon.Date.ToString("MMM dd, yyyy")</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-royal-blue">@sermon.ViewCount</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="/Sermons/Watch/@sermon.Id" class="btn btn-sm btn-outline-primary" target="_blank">
+                                                <i class="fas fa-play"></i>
+                                            </a>
+                                            <a href="/Sermons/Edit/@sermon.Id" class="btn btn-sm btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form method="post" action="/Sermons/Delete/@sermon.Id"
+                                                  onsubmit="return confirm('Are you sure you want to delete this sermon?')"
+                                                  class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <div class="fs-1 mb-3">📖</div>
+                    <h4 class="text-royal-blue">No Sermons Found</h4>
+                    <p class="text-muted mb-4">Get started by adding your first sermon.</p>
+                    <a href="/Sermons/Add" class="btn btn-faith">
+                        <i class="fas fa-plus me-2"></i>Add Your First Sermon
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+}

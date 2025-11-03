@@ -1,0 +1,102 @@
+﻿@model FaithConnect.Web.Controllers.ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile - FaithConnect";
+}
+
+<div class="container py-4">
+    <h1 class="text-royal-blue fw-bold text-center mb-4">My Profile 👤</h1>
+
+    <!-- User Profile Section -->
+    <div class="faith-card mb-4">
+        <div class="card-body text-center p-4">
+            <!-- Profile Image -->
+            <div class="bg-gold rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                 style="width: 100px; height: 100px;">
+                <span class="fs-1">🙏</span>
+            </div>
+
+            <h2 class="text-royal-blue fw-bold">@Model.User?.Name</h2>
+            <p class="text-muted">@Model.User?.Email</p>
+
+            <!-- Membership Info -->
+            <div class="faith-card bg-light-blue d-inline-block">
+                <div class="card-body py-2 px-3">
+                    <small class="text-royal-blue fw-bold">
+                        Member since @Model.User?.JoinDate.ToString("MMM yyyy")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="faith-card mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-royal-blue fw-bold mb-3">My Faith Journey</h4>
+            <div class="row text-center">
+                <div class="col-4">
+                    <div class="fs-2">💰</div>
+                    <h5 class="text-royal-blue fw-bold">
+                        @Model.Donations.Sum(d => d.Amount).ToString("C")
+                    </h5>
+                    <small class="text-muted">Total Given</small>
+                </div>
+                <div class="col-4">
+                    <div class="fs-2">🙏</div>
+                    <h5 class="text-royal-blue fw-bold">@Model.Donations.Count</h5>
+                    <small class="text-muted">Prayers Shared</small>
+                </div>
+                <div class="col-4">
+                    <div class="fs-2">📅</div>
+                    <h5 class="text-royal-blue fw-bold">8</h5>
+                    <small class="text-muted">Events Attended</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div class="faith-card mb-4">
+        <div class="card-body">
+            <h5 class="text-royal-blue fw-bold mb-3">Settings</h5>
+
+            <div class="list-group list-group-flush">
+                <a href="/Give/History" class="list-group-item list-group-item-action d-flex align-items-center">
+                    <i class="fas fa-history text-royal-blue me-3"></i>
+                    <span>Donation History</span>
+                    <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                    <i class="fas fa-edit text-royal-blue me-3"></i>
+                    <span>Edit Profile</span>
+                    <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                    <i class="fas fa-bell text-royal-blue me-3"></i>
+                    <span>Notifications</span>
+                    <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                </a>
+
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center">
+                    <i class="fas fa-question-circle text-royal-blue me-3"></i>
+                    <span>Help & Support</span>
+                    <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Section -->
+    <div class="faith-card">
+        <div class="card-body">
+            <form method="post" action="/Auth/Logout">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger w-100">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,248 @@
+﻿@model FaithConnect.Web.Models.ViewModels.SermonsViewModel
+@{
+    ViewData["Title"] = "Sermons Library - YolaH-Church";
+}
+
+<style>
+    .sermons-page {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .sermons-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .sermons-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .sermons-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .sermons-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .sermons-page .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .sermons-page .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .sermons-page .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .sermons-page .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .sermons-page .featured-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sermons-page .featured-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .sermons-page .btn-group .btn {
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            background: transparent;
+            margin: 0 2px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .sermons-page .btn-group .btn:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .sermons-page .filter-btn {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            background: transparent;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+            .sermons-page .filter-btn.active {
+                background: #ffd700;
+                color: #000;
+                font-weight: bold;
+            }
+
+            .sermons-page .filter-btn:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+</style>
+
+<div class="sermons-page">
+    <div class="container py-4">
+        <h1 class="fw-bold text-gold text-center mb-4">Divine Messages Library 📖✨</h1>
+
+        <!-- Featured Sermon -->
+        @if (Model.FeaturedSermon != null)
+        {
+            <div class="faith-card featured-card mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <span class="featured-badge">🌟 Featured Message</span>
+                            <h3 class="fw-bold text-gold mb-2">@Model.FeaturedSermon.Title</h3>
+                            <p class="text-light mb-2">by @Model.FeaturedSermon.Preacher 👨‍🏫</p>
+                            <p class="text-light mb-3">@Model.FeaturedSermon.Description</p>
+                            <div class="d-flex text-light">
+                                <small class="me-3">
+                                    📅 @Model.FeaturedSermon.Date.ToString("MMM dd, yyyy")
+                                </small>
+                                <small>
+                                    ⏰ @Model.FeaturedSermon.Duration
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-gold btn-lg me-2">
+                                ▶️ Play Now
+                            </button>
+                            <button class="btn btn-outline-gold">
+                                📥
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Filter Section -->
+        <div class="faith-card mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold text-gold mb-3">Message Series 🎯</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/Sermons?filter=All"
+                       class="filter-btn @(Model.SelectedFilter == "All" ? "active" : "")">
+                        All Messages
+                    </a>
+                    <a href="/Sermons?filter=Recent"
+                       class="filter-btn @(Model.SelectedFilter == "Recent" ? "active" : "")">
+                        Recent 🔄
+                    </a>
+                    <a href="/Sermons?filter=Series"
+                       class="filter-btn @(Model.SelectedFilter == "Series" ? "active" : "")">
+                        Series 📚
+                    </a>
+                    <a href="/Sermons?filter=Popular"
+                       class="filter-btn @(Model.SelectedFilter == "Popular" ? "active" : "")">
+                        Popular 🔥
+                    </a>
+                    <a href="/Sermons?filter=Downloaded"
+                       class="filter-btn @(Model.SelectedFilter == "Downloaded" ? "active" : "")">
+                        Downloaded 💾
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Sermons -->
+        <h3 class="fw-bold text-gold mb-3">All Divine Messages</h3>
+
+        @if (Model.Sermons.Any())
+        {
+            foreach (var sermon in Model.Sermons)
+            {
+                <div class="faith-card mb-4">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="fw-bold text-gold">@sermon.Title</h5>
+                                <p class="text-light mb-2">by @sermon.Preacher 👨‍🏫</p>
+                                <p class="text-light mb-3">@sermon.Description</p>
+                                <div class="d-flex text-light">
+                                    <small class="me-3">
+                                        📅 @sermon.Date.ToString("MMM dd, yyyy")
+                                    </small>
+                                    <small>
+                                        ⏰ @sermon.Duration
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <div class="btn-group">
+                                    <form method="post" action="/Sermons/PlaySermon">
+                                        <input type="hidden" name="sermonId" value="@sermon.Id" />
+                                        <button type="submit" class="btn">
+                                            ▶️ Play
+                                        </button>
+                                    </form>
+                                    <form method="post" action="/Sermons/DownloadSermon">
+                                        <input type="hidden" name="sermonId" value="@sermon.Id" />
+                                        <button type="submit" class="btn">
+                                            📥 Save
+                                        </button>
+                                    </form>
+                                    <form method="post" action="/Sermons/ShareSermon">
+                                        <input type="hidden" name="sermonId" value="@sermon.Id" />
+                                        <button type="submit" class="btn">
+                                            🔗 Share
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="faith-card text-center py-5">
+                <div class="fs-1 mb-3">📖</div>
+                <h4 class="text-gold">No messages available yet</h4>
+                <p class="text-light">Inspirational sermons will be posted after spiritual gatherings</p>
+            </div>
+        }
+    </div>
+</div>

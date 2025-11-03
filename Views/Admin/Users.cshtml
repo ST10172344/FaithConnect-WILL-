@@ -1,0 +1,152 @@
+﻿@model List<FaithConnect.Web.Models.User>
+@{
+    ViewData["Title"] = "Manage Users - FaithConnect";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-royal-blue fw-bold">Manage Users 👥</h1>
+        <span class="badge bg-royal-blue fs-6">@Model.Count Users</span>
+    </div>
+
+    <!-- User Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-royal-blue">@Model.Count</div>
+                    <small class="text-muted">Total Users</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-success">@Model.Count(u => u.Role == "User")</div>
+                    <small class="text-muted">Regular Users</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-warning">@Model.Count(u => u.Role == "Pastor")</div>
+                    <small class="text-muted">Pastors</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faith-card text-center">
+                <div class="card-body">
+                    <div class="fs-2 text-danger">@Model.Count(u => u.Role == "Admin")</div>
+                    <small class="text-muted">Admins</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="faith-card">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="bg-light-blue">
+                            <tr>
+                                <th>User Info</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Join Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-royal-blue text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                                 style="width: 40px; height: 40px;">
+                                                @if (!string.IsNullOrEmpty(user.ProfileImage))
+                                                {
+                                                    <img src="@user.ProfileImage" class="rounded-circle" style="width: 40px; height: 40px;" alt="@user.Name">
+                                                }
+                                                else
+                                                {
+                                                    <i class="fas fa-user"></i>
+                                                }
+                                            </div>
+                                            <div>
+                                                <strong class="text-royal-blue">@user.Name</strong>
+                                                <br>
+                                                <small class="text-muted">ID: @user.Id.Substring(0, Math.Min(8, user.Id.Length))...</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="text-muted">@user.Email</span>
+                                    </td>
+                                    <td>
+                                        <form method="post" action="/Admin/UpdateUserRole" class="d-inline">
+                                            <input type="hidden" name="userId" value="@user.Id">
+                                            <select name="role" class="form-select form-select-sm" onchange="this.form.submit()"
+                                                    style="width: 120px; @(user.Role == "Admin" ? "background-color: #dc3545; color: white;" : user.Role == "Pastor" ? "background-color: #ffc107; color: black;" : "")">
+                                                <option value="User" selected="@(user.Role == "User")">User</option>
+                                                <option value="Pastor" selected="@(user.Role == "Pastor")">Pastor</option>
+                                                <option value="Admin" selected="@(user.Role == "Admin")">Admin</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@user.JoinDate.ToString("MMM dd, yyyy")</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">@user.MembershipStatus</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="/Admin/EditUser/@user.Id" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form method="post" action="/Admin/DeleteUser/@user.Id"
+                                                  onsubmit="return confirm('Are you sure you want to delete user: @user.Name?')"
+                                                  class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <div class="fs-1 mb-3">👥</div>
+                    <h4 class="text-royal-blue">No Users Found</h4>
+                    <p class="text-muted">There are no users in the system yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+}

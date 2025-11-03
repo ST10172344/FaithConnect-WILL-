@@ -1,0 +1,240 @@
+﻿@model FaithConnect.Web.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard - YolaH-Church";
+}
+
+<style>
+    .admin-dashboard {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .admin-dashboard .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .admin-dashboard .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+            }
+
+        .admin-dashboard .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .admin-dashboard .text-light {
+            color: #cccccc !important;
+        }
+
+        .admin-dashboard .btn-admin {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .admin-dashboard .btn-admin:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .admin-dashboard .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .admin-dashboard .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .admin-dashboard .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .admin-dashboard .stat-card:hover {
+                transform: translateY(-5px);
+                border-color: #ffed4a;
+            }
+
+        .admin-dashboard .badge {
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+
+        .admin-dashboard .badge-admin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+
+        .admin-dashboard .badge-pastor {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+        }
+
+        .admin-dashboard .badge-user {
+            background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
+            color: #000;
+        }
+
+        .admin-dashboard .badge-views {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+        }
+
+    .border-bottom {
+        border-bottom: 1px solid #333333 !important;
+    }
+</style>
+
+<div class="admin-dashboard">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-gold">Admin Dashboard 👑</h1>
+            <div class="btn-group">
+                <a href="/Admin/Users" class="btn btn-admin me-2">
+                    👥 Manage Users
+                </a>
+                <a href="/Admin/Sermons" class="btn btn-outline-gold">
+                    📖 Manage Sermons
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-5">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card">
+                    <div class="fs-1 mb-2">👥</div>
+                    <h3 class="fw-bold text-gold">@Model.TotalUsers</h3>
+                    <p class="mb-0 text-light">Total Members</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card">
+                    <div class="fs-1 mb-2">📖</div>
+                    <h3 class="fw-bold text-gold">@Model.TotalSermons</h3>
+                    <p class="mb-0 text-light">Divine Messages</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card">
+                    <div class="fs-1 mb-2">📅</div>
+                    <h3 class="fw-bold text-gold">@Model.TotalEvents</h3>
+                    <p class="mb-0 text-light">Spiritual Gatherings</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-card">
+                    <div class="fs-1 mb-2">🙏</div>
+                    <h3 class="fw-bold text-gold">@Model.TotalPrayers</h3>
+                    <p class="mb-0 text-light">Prayer Requests</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Recent Users -->
+            <div class="col-lg-6 mb-4">
+                <div class="faith-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-gold mb-0">Recent Members 👥</h5>
+                            <a href="/Admin/Users" class="btn btn-outline-gold btn-sm">View All</a>
+                        </div>
+
+                        @if (Model.RecentUsers.Any())
+                        {
+                            foreach (var user in Model.RecentUsers.OrderByDescending(u => u.JoinDate).Take(5))
+                            {
+                                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);">
+                                        @if (!string.IsNullOrEmpty(user.ProfileImage))
+                                        {
+                                            <img src="@user.ProfileImage" class="rounded-circle" style="width: 40px; height: 40px;" alt="@user.Name">
+                                        }
+                                        else
+                                        {
+                                            <span class="text-dark">👤</span>
+                                        }
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <strong class="text-gold">@user.Name</strong>
+                                        <br>
+                                        <small class="text-light">@user.Email</small>
+                                    </div>
+                                    <div>
+                                        <span class="badge @(user.Role == "Admin" ? "badge-admin" : user.Role == "Pastor" ? "badge-pastor" : "badge-user")">
+                                            @user.Role
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-3">
+                                <p class="text-light">No members found</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Sermons -->
+            <div class="col-lg-6 mb-4">
+                <div class="faith-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-gold mb-0">Recent Messages 📖</h5>
+                            <a href="/Admin/Sermons" class="btn btn-outline-gold btn-sm">View All</a>
+                        </div>
+
+                        @if (Model.RecentSermons.Any())
+                        {
+                            foreach (var sermon in Model.RecentSermons.Take(5))
+                            {
+                                <div class="mb-3 pb-3 border-bottom">
+                                    <strong class="text-gold">@sermon.Title</strong>
+                                    <br>
+                                    <small class="text-light">by @sermon.Preacher • @sermon.Date.ToString("MMM dd, yyyy")</small>
+                                    <br>
+                                    <span class="badge badge-views">👀 @sermon.ViewCount views</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-3">
+                                <p class="text-light">No messages found</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

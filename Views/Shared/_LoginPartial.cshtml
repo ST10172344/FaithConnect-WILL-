@@ -1,0 +1,36 @@
+﻿@using FaithConnect.Web.Services
+@using Microsoft.AspNetCore.Identity
+@inject IAuthService AuthService
+
+@{
+    var currentUser = await AuthService.GetCurrentUserAsync(User);
+}
+
+<div class="d-flex align-items-center">
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="dropdown">
+            <button class="btn btn-outline-royal-blue dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user me-2"></i>@currentUser?.Name
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/Profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button type="submit" class="dropdown-item text-danger">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    }
+    else
+    {
+        <div>
+            <a class="btn btn-outline-royal-blue me-2" href="/Auth/Login">Login</a>
+            <a class="btn btn-faith" href="/Auth/Register">Register</a>
+        </div>
+    }
+</div>

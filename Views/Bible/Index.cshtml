@@ -1,0 +1,320 @@
+﻿@model FaithConnect.Web.Models.ViewModels.BibleViewModel
+@{
+    ViewData["Title"] = "Daily Bible Study - YolaH-Church";
+}
+
+<style>
+    .bible-page {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .bible-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .bible-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .bible-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .bible-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .bible-page .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .bible-page .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .bible-page .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .bible-page .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .bible-page .daily-verse-card {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            color: #000;
+        }
+
+        .bible-page .progress {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            height: 8px;
+        }
+
+        .bible-page .progress-bar {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            border-radius: 10px;
+        }
+
+        .bible-page .quick-access-card {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .bible-page .quick-access-card:hover {
+                background: rgba(255, 215, 0, 0.2);
+                transform: translateY(-3px);
+            }
+</style>
+
+<div class="bible-page">
+    <div class="container py-4">
+        <h1 class="fw-bold text-gold text-center mb-4">Daily Spiritual Reading 📖✨</h1>
+
+        <!-- Daily Verse Card -->
+        <div class="faith-card daily-verse-card mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">📖 Verse of the Day</h5>
+                    <form method="post" action="/Bible/BookmarkVerse">
+                        <input type="hidden" name="verseId" value="@Model.DailyVerse?.Id" />
+                        <button type="submit" class="btn-outline-gold btn-sm">
+                            🔖 Bookmark
+                        </button>
+                    </form>
+                </div>
+
+                <p class="fs-5 mb-3">
+                    @(Model.DailyVerse?.Text ?? "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.")
+                </p>
+
+                <p class="text-end fw-bold mb-0">
+                    @(Model.DailyVerse?.Reference ?? "John 3:16")
+                </p>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <button class="btn-outline-gold btn-sm">
+                        🔗 Share
+                    </button>
+                    <button class="btn-outline-gold btn-sm">
+                        🔊 Listen
+                    </button>
+                    <button class="btn-outline-gold btn-sm">
+                        📚 Read More
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Plans -->
+        <h3 class="fw-bold text-gold mb-3">Reading Plans 📚</h3>
+
+        @if (Model.ReadingPlans.Any())
+        {
+            foreach (var plan in Model.ReadingPlans)
+            {
+                <div class="faith-card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="fw-bold text-gold">@plan.Title</h5>
+                                <p class="text-light mb-2">@plan.Description</p>
+
+                                <!-- Progress Bar -->
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" style="width: @plan.Progress%"></div>
+                                </div>
+
+                                <p class="text-gold small mb-0">
+                                    @plan.Duration days • @plan.Progress% complete
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <form method="post" action="/Bible/StartReadingPlan">
+                                    <input type="hidden" name="planId" value="@plan.Id" />
+                                    <button type="submit" class="btn-gold"
+                                            @(plan.Progress >= 100 ? "disabled" : "")>
+                                        @(plan.Progress == 0 ? "🚀 Start" : "➡️ Continue")
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="faith-card text-center py-5">
+                <div class="fs-1 mb-3">📭</div>
+                <h5 class="text-gold">No reading plans available</h5>
+                <p class="text-light">New spiritual reading plans will be added soon</p>
+            </div>
+        }
+
+        <!-- Quick Access -->
+        <h3 class="fw-bold text-gold mt-5 mb-3">Quick Access ⚡</h3>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6">
+                <div class="faith-card quick-access-card text-center">
+                    <div class="card-body p-3">
+                        <div class="fs-2 mb-2">📜</div>
+                        <h6 class="fw-bold text-gold">Old Testament</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="faith-card quick-access-card text-center">
+                    <div class="card-body p-3">
+                        <div class="fs-2 mb-2">📖</div>
+                        <h6 class="fw-bold text-gold">New Testament</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="faith-card quick-access-card text-center">
+                    <div class="card-body p-3">
+                        <div class="fs-2 mb-2">🔖</div>
+                        <h6 class="fw-bold text-gold">Bookmarks</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="faith-card quick-access-card text-center">
+                    <div class="card-body p-3">
+                        <div class="fs-2 mb-2">🖍️</div>
+                        <h6 class="fw-bold text-gold">Highlights</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Bookmarks -->
+        @if (Model.Bookmarks.Any())
+        {
+            <h3 class="fw-bold text-gold mt-5 mb-3">My Bookmarks 🔖</h3>
+
+            foreach (var verse in Model.Bookmarks.Take(3))
+            {
+                <div class="faith-card mb-2">
+                    <div class="card-body py-3">
+                        <div class="d-flex align-items-center">
+                            <span class="text-gold me-3">🔖</span>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold text-gold mb-1">@verse.Reference</h6>
+                                <p class="text-light small mb-0">
+                                    @(verse.Text.Length > 50 ? verse.Text.Substring(0, 50) + "..." : verse.Text)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.Bookmarks.Count > 3)
+            {
+                <div class="text-center mt-3">
+                    <a href="/Bible/Bookmarks" class="btn-outline-gold">
+                        View All Bookmarks 👀
+                    </a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="faith-card text-center py-4">
+                <div class="fs-1 mb-2">🔖</div>
+                <h6 class="text-gold">No bookmarks yet</h6>
+                <p class="text-light small">Bookmark your favorite verses to see them here</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add interactive features
+        const quickAccessCards = document.querySelectorAll('.quick-access-card');
+        quickAccessCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h6').textContent;
+                showNotification(`Opening ${title}... 📖`);
+            });
+        });
+
+        // Share functionality
+        const shareButtons = document.querySelectorAll('.btn-outline-gold');
+        shareButtons.forEach(button => {
+            if (button.textContent.includes('🔗')) {
+                button.addEventListener('click', function() {
+                    const verseText = document.querySelector('.daily-verse-card p.fs-5').textContent;
+                    const verseRef = document.querySelector('.daily-verse-card .text-end').textContent;
+                    const shareText = `${verseText} - ${verseRef}`;
+
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Daily Bible Verse',
+                            text: shareText,
+                            url: window.location.href
+                        });
+                    } else {
+                        navigator.clipboard.writeText(shareText);
+                        showNotification('📋 Verse copied to clipboard!');
+                    }
+                });
+            }
+        });
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ffd700;
+                color: #000;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    });
+</script>

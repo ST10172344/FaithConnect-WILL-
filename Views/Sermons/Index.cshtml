@@ -1,0 +1,413 @@
+﻿@model FaithConnect.Web.Models.ViewModels.SermonsViewModel
+@{
+    ViewData["Title"] = "Divine Messages Library - YolaH-Church";
+}
+
+<style>
+    .sermons-library-page {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .sermons-library-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .sermons-library-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .sermons-library-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .sermons-library-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .sermons-library-page .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .sermons-library-page .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .sermons-library-page .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .sermons-library-page .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .sermons-library-page .featured-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sermons-library-page .featured-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .sermons-library-page .filter-btn {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            background: transparent;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .sermons-library-page .filter-btn.active {
+                background: #ffd700;
+                color: #000;
+                font-weight: bold;
+            }
+
+            .sermons-library-page .filter-btn:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .sermons-library-page .badge-gold {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            padding: 0.25rem 0.75rem;
+        }
+
+        .sermons-library-page .dropdown-menu {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+        }
+
+        .sermons-library-page .dropdown-item {
+            color: #ffffff !important;
+            transition: all 0.3s ease;
+        }
+
+            .sermons-library-page .dropdown-item:hover {
+                background: rgba(255, 215, 0, 0.2);
+                color: #ffd700 !important;
+            }
+
+        .sermons-library-page .stats-card {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+</style>
+
+<div class="sermons-library-page">
+    <div class="container py-4">
+        <!-- Header with Add Button for Admins -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-gold">Divine Messages Library 📖✨</h1>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Pastor"))
+            {
+                <a href="/Sermons/Add" class="btn-gold">
+                    ➕ Add Divine Message
+                </a>
+            }
+        </div>
+
+        <!-- Featured Sermon -->
+        @if (Model.FeaturedSermon != null)
+        {
+            <div class="faith-card featured-card mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <span class="featured-badge">🌟 Featured Message</span>
+                            <h3 class="fw-bold text-gold mb-2">@Model.FeaturedSermon.Title</h3>
+                            <p class="text-light mb-2">by @Model.FeaturedSermon.Preacher 👨‍🏫</p>
+                            <p class="text-light mb-3">@Model.FeaturedSermon.Description</p>
+                            <div class="d-flex text-light">
+                                <small class="me-3">
+                                    📅 @Model.FeaturedSermon.Date.ToString("MMM dd, yyyy")
+                                </small>
+                                <small>
+                                    ⏰ @Model.FeaturedSermon.Duration
+                                </small>
+                                <small class="ms-3">
+                                    👀 @Model.FeaturedSermon.ViewCount views
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <a href="/Sermons/Watch/@Model.FeaturedSermon.Id" class="btn-gold btn-lg me-2">
+                                ▶️ Watch Now
+                            </a>
+                            @if (!string.IsNullOrEmpty(Model.FeaturedSermon.YouTubeVideoId))
+                            {
+                                <a href="https://www.youtube.com/watch?v=@Model.FeaturedSermon.YouTubeVideoId"
+                                   target="_blank" class="btn-outline-gold">
+                                    📺 YouTube
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Filter Section -->
+        <div class="faith-card mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold text-gold mb-3">Message Series 🎯</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/Sermons?filter=All"
+                       class="filter-btn @(Model.SelectedFilter == "All" ? "active" : "")">
+                        All Messages
+                    </a>
+                    <a href="/Sermons?filter=Recent"
+                       class="filter-btn @(Model.SelectedFilter == "Recent" ? "active" : "")">
+                        Recent 🔄
+                    </a>
+                    <a href="/Sermons?filter=Popular"
+                       class="filter-btn @(Model.SelectedFilter == "Popular" ? "active" : "")">
+                        Popular 🔥
+                    </a>
+                    <a href="/Sermons?filter=Series"
+                       class="filter-btn @(Model.SelectedFilter == "Series" ? "active" : "")">
+                        By Series 📚
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sermons Count and Stats -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold text-gold">
+                @(Model.SelectedFilter != "All" ? Model.SelectedFilter + " Messages" : "All Divine Messages")
+                <span class="badge-gold ms-2">@Model.Sermons.Count</span>
+            </h3>
+
+            @if (Model.Sermons.Any())
+            {
+                <div class="text-light small">
+                    Total Views: <strong class="text-gold">@Model.Sermons.Sum(s => s.ViewCount).ToString("N0")</strong>
+                </div>
+            }
+        </div>
+
+        <!-- Sermons Grid -->
+        @if (Model.Sermons.Any())
+        {
+            <div class="row">
+                @foreach (var sermon in Model.Sermons)
+                {
+                    <div class="col-lg-6 mb-4">
+                        <div class="faith-card h-100">
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <!-- Thumbnail -->
+                                    <div class="col-md-4">
+                                        @if (!string.IsNullOrEmpty(sermon.ThumbnailUrl))
+                                        {
+                                            <a href="/Sermons/Watch/@sermon.Id" class="text-decoration-none">
+                                                <img src="@sermon.ThumbnailUrl"
+                                                     alt="@sermon.Title"
+                                                     class="img-fluid rounded"
+                                                     style="height: 120px; width: 100%; object-fit: cover; border: 2px solid #ffd700;">
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded d-flex align-items-center justify-content-center"
+                                                 style="height: 120px; background: rgba(255, 215, 0, 0.1); border: 2px solid #ffd700;">
+                                                <span class="text-gold fs-1">📖</span>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <!-- Sermon Details -->
+                                    <div class="col-md-8">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="fw-bold text-gold">
+                                                <a href="/Sermons/Watch/@sermon.Id" class="text-decoration-none text-gold">
+                                                    @sermon.Title
+                                                </a>
+                                            </h5>
+                                            @if (User.IsInRole("Admin") || User.IsInRole("Pastor"))
+                                            {
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-outline-gold border-0"
+                                                            type="button" data-bs-toggle="dropdown">
+                                                        ⚙️
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item" href="/Sermons/Edit/@sermon.Id">
+                                                                ✏️ Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <form method="post" action="/Sermons/Delete/@sermon.Id"
+                                                                  onsubmit="return confirm('Are you sure you want to delete this divine message?')">
+                                                                <button type="submit" class="dropdown-item text-danger">
+                                                                    🗑️ Delete
+                                                                </button>
+                                                            </form>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <p class="text-light small mb-2">by @sermon.Preacher 👨‍🏫</p>
+
+                                        @if (!string.IsNullOrEmpty(sermon.Series))
+                                        {
+                                            <span class="badge-gold small mb-2">
+                                                @sermon.Series
+                                            </span>
+                                        }
+
+                                        <p class="text-light small mb-3">@sermon.Description</p>
+
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="d-flex gap-3 text-light small">
+                                                <span>📅 @sermon.Date.ToString("MMM dd, yyyy")</span>
+                                                <span>⏰ @sermon.Duration</span>
+                                                <span>👀 @sermon.ViewCount</span>
+                                            </div>
+
+                                            <div class="btn-group">
+                                                <a href="/Sermons/Watch/@sermon.Id" class="btn btn-sm btn-outline-gold">
+                                                    ▶️ Watch
+                                                </a>
+                                                @if (!string.IsNullOrEmpty(sermon.YouTubeVideoId))
+                                                {
+                                                    <a href="https://www.youtube.com/watch?v=@sermon.YouTubeVideoId"
+                                                       target="_blank" class="btn btn-sm btn-outline-gold">
+                                                        📺
+                                                    </a>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="faith-card text-center py-5">
+                <div class="fs-1 mb-3">📖</div>
+                <h4 class="text-gold">No divine messages available</h4>
+                <p class="text-light mb-4">No messages found for the selected filter.</p>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Pastor"))
+                {
+                    <a href="/Sermons/Add" class="btn-gold">
+                        ➕ Add Your First Divine Message
+                    </a>
+                }
+                else
+                {
+                    <p class="text-light">Check back later for new spiritual messages ✨</p>
+                }
+            </div>
+        }
+
+        <!-- Quick Stats for Admins -->
+        @if ((User.IsInRole("Admin") || User.IsInRole("Pastor")) && Model.Sermons.Any())
+        {
+            <div class="faith-card mt-4">
+                <div class="card-body">
+                    <h5 class="fw-bold text-gold mb-3">📊 Message Analytics</h5>
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <div class="fs-4 fw-bold text-gold">@Model.Sermons.Count</div>
+                            <small class="text-light">Total Messages</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="fs-4 fw-bold text-gold">@Model.Sermons.Sum(s => s.ViewCount).ToString("N0")</div>
+                            <small class="text-light">Total Views</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="fs-4 fw-bold text-gold">@Model.Sermons.GroupBy(s => s.Series).Count()</div>
+                            <small class="text-light">Series</small>
+                        </div>
+                        <div class="col-3">
+                            <div class="fs-4 fw-bold text-gold">@Model.Sermons.GroupBy(s => s.Preacher).Count()</div>
+                            <small class="text-light">Preachers</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss alerts
+            setTimeout(() => {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(alert => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+
+            // Add confirmation for delete actions
+            const deleteForms = document.querySelectorAll('form[action*="/Sermons/Delete/"]');
+            deleteForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    if (!confirm('Are you sure you want to delete this divine message? This action cannot be undone.')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+}

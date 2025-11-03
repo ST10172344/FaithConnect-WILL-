@@ -1,0 +1,60 @@
+﻿@model List<FaithConnect.Web.Models.Donation>
+@{
+    ViewData["Title"] = "Donation History - FaithConnect";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-royal-blue fw-bold">Donation History</h1>
+        <a href="/Give" class="btn btn-faith">
+            <i class="fas fa-plus me-2"></i>New Donation
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        foreach (var donation in Model)
+        {
+            <div class="faith-card mb-3">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4 class="text-royal-blue fw-bold mb-1">
+                                @donation.Amount.ToString("C")
+                            </h4>
+                            <p class="text-muted mb-0">@donation.Purpose</p>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-muted">
+                                @donation.Timestamp.ToString("MMM dd, yyyy 'at' h:mm tt")
+                            </small>
+                            <br>
+                            <span class="badge bg-success">@donation.Status</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <i class="fas fa-check-circle text-gold fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Total Donations -->
+        <div class="faith-card mt-4 bg-gold">
+            <div class="card-body text-center">
+                <h4 class="text-royal-blue fw-bold">
+                    Total Given: @Model.Sum(d => d.Amount).ToString("C")
+                </h4>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="faith-card text-center py-5">
+            <div class="fs-1 mb-3">💰</div>
+            <h4 class="text-royal-blue">No donation history</h4>
+            <p class="text-muted">Your donations will appear here</p>
+            <a href="/Give" class="btn btn-faith mt-3">Make Your First Donation</a>
+        </div>
+    }
+</div>

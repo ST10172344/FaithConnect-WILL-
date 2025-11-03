@@ -1,0 +1,211 @@
+﻿@model FaithConnect.Web.Models.ViewModels.LoginModel
+@{
+    ViewData["Title"] = "Login - YolaH-Church";
+    Layout = "_Layout";
+}
+
+<style>
+    /* Login Page Specific Styles */
+    .login-page {
+        background: #000000 !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+        .login-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+            margin: 2rem auto;
+        }
+
+            .login-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+            }
+
+        .login-page .form-control {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .login-page .form-control:focus {
+                background: rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+                color: #ffffff;
+                outline: none;
+            }
+
+        .login-page .form-label {
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-page .btn-login {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+            .login-page .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .login-page .alert-danger {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .login-page .alert-success {
+            background: rgba(100, 255, 100, 0.1);
+            border: 1px solid #51cf66;
+            color: #51cf66;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .login-page .form-check-input {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+        }
+
+            .login-page .form-check-input:checked {
+                background-color: #ffd700;
+                border-color: #ffd700;
+            }
+
+            .login-page .form-check-input:focus {
+                border-color: #ffd700;
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+
+        .login-page .form-check-label {
+            color: #cccccc;
+        }
+
+        .login-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .login-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .login-page a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .login-page a:hover {
+                color: #ffed4a;
+                text-decoration: underline;
+            }
+
+        /* Override any container styles from layout */
+        .login-page .container {
+            background: transparent !important;
+            display: block !important;
+            min-height: auto !important;
+            align-items: normal !important;
+            justify-content: normal !important;
+        }
+</style>
+
+<div class="login-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="faith-card mt-5">
+                    <div class="card-body p-5">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <div class="fs-1 mb-3">⛪</div>
+                            <h1 class="h3 fw-bold text-gold">Welcome to YolaH-Church</h1>
+                            <p class="text-light">Sign in to your spiritual sanctuary</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form method="post">
+                            @Html.AntiForgeryToken()
+
+                            @if (ViewData.ModelState.IsValid == false)
+                            {
+                                <div class="alert alert-danger">
+                                    @Html.ValidationSummary(true)
+                                </div>
+                            }
+
+                            @if (TempData["SuccessMessage"] != null)
+                            {
+                                <div class="alert alert-success">
+                                    @TempData["SuccessMessage"]
+                                </div>
+                            }
+
+                            <div class="mb-3">
+                                <label for="Email" class="form-label">📧 Email Address</label>
+                                <input type="email" class="form-control" id="Email" name="Email"
+                                       value="@Model?.Email" required placeholder="Enter your blessed email">
+                                <span asp-validation-for="Email" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Password" class="form-label">🔒 Password</label>
+                                <input type="password" class="form-control" id="Password" name="Password" required
+                                       placeholder="Enter your spiritual password">
+                                <span asp-validation-for="Password" class="text-danger mt-1 d-block"></span>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="RememberMe" name="RememberMe"
+                                       @(Model?.RememberMe == true ? "checked" : "")>
+                                <label class="form-check-label" for="RememberMe">
+                                    💭 Remember me
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn-login mb-3">
+                                🚀 Enter Sanctuary
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-light mb-0">
+                                    New to our spiritual family?
+                                    <a href="/Auth/Register" class="fw-bold">
+                                        Begin your journey here 🌟
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

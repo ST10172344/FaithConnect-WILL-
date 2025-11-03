@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith Community - FaithConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --medium-gray: #2d2d2d;
+            --light-gray: #3a3a3a;
+            --gold: #ffd700;
+            --gold-light: #ffea80;
+            --gold-dark: #b39700;
+            --text-light: #f8f9fa;
+            --text-muted: #adb5bd;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .faith-card {
+            background-color: var(--dark-gray);
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(255, 215, 0, 0.1);
+            }
+
+        .btn-faith {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            border: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-faith:hover {
+                background: linear-gradient(135deg, var(--gold-light), var(--gold));
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+            }
+
+        .text-gold {
+            color: var(--gold) !important;
+        }
+
+        .bg-gold {
+            background-color: var(--gold) !important;
+        }
+
+        .border-gold {
+            border-color: var(--gold) !important;
+        }
+
+        .modal-content {
+            background-color: var(--dark-gray);
+            border-radius: 12px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .form-control {
+            background-color: var(--medium-gray);
+            border: 1px solid var(--light-gray);
+            color: var(--text-light);
+            border-radius: 8px;
+        }
+
+            .form-control:focus {
+                background-color: var(--medium-gray);
+                border-color: var(--gold);
+                color: var(--text-light);
+                box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+            }
+
+        .btn-check:checked + .btn-outline-gold {
+            background-color: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .btn-outline-gold {
+            color: var(--gold);
+            border-color: var(--gold);
+            border-radius: 8px;
+        }
+
+            .btn-outline-gold:hover {
+                background-color: var(--gold);
+                color: var(--black);
+                border-color: var(--gold);
+            }
+
+        .btn-secondary {
+            background-color: var(--medium-gray);
+            border-color: var(--medium-gray);
+            color: var(--text-light);
+        }
+
+            .btn-secondary:hover {
+                background-color: var(--light-gray);
+                border-color: var(--light-gray);
+            }
+
+        .post-actions button {
+            transition: all 0.2s ease;
+        }
+
+            .post-actions button:hover {
+                color: var(--gold) !important;
+                transform: scale(1.05);
+            }
+
+        .stats-card {
+            background: linear-gradient(135deg, var(--dark-gray), var(--medium-gray));
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+            .stats-card:hover {
+                background: linear-gradient(135deg, var(--medium-gray), var(--light-gray));
+                transform: translateY(-3px);
+            }
+
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: bold;
+        }
+
+        .empty-state {
+            padding: 60px 20px;
+            border: 2px dashed var(--medium-gray);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+            .empty-state:hover {
+                border-color: var(--gold);
+                background-color: rgba(255, 215, 0, 0.05);
+            }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--gold);
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold">Faith Community 👥</h1>
+            <button type="button" class="btn btn-faith" data-bs-toggle="modal" data-bs-target="#createPostModal">
+                <i class="fas fa-plus me-2"></i>Create Post
+            </button>
+        </div>
+
+        <!-- Community Stats -->
+        <div class="faith-card mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Community Activity</h5>
+                <div class="row text-center">
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-card">
+                            <div class="stats-icon">👥</div>
+                            <h5 class="fw-bold">1.2K</h5>
+                            <small class="text-muted">Members</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-card">
+                            <div class="stats-icon">💚</div>
+                            <h5 class="fw-bold">45</h5>
+                            <small class="text-muted">Online</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-card">
+                            <div class="stats-icon">🙏</div>
+                            <h5 class="fw-bold">23</h5>
+                            <small class="text-muted">Praying</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-card">
+                            <div class="stats-icon">🌟</div>
+                            <h5 class="fw-bold">156</h5>
+                            <small class="text-muted">Testimonies</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Posts -->
+        <div class="faith-card mb-4">
+            <div class="card-body p-4">
+                <!-- Post Header -->
+                <div class="d-flex align-items-center mb-3">
+                    <div class="user-avatar me-3">
+                        <span>JD</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0">John Doe</h6>
+                        <small class="text-muted">
+                            🙏 Prayer Request
+                        </small>
+                    </div>
+                    <small class="text-muted">Mar 15</small>
+                </div>
+
+                <!-- Post Content -->
+                <p class="text-muted mb-3">Please pray for my family as we navigate this difficult season. We're trusting God for healing and restoration.</p>
+
+                <!-- Post Actions -->
+                <div class="d-flex justify-content-around post-actions">
+                    <button class="btn btn-sm text-gold">
+                        <i class="fas fa-heart me-1"></i> 12
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-comment me-1"></i> 5
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-share me-1"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="faith-card mb-4">
+            <div class="card-body p-4">
+                <!-- Post Header -->
+                <div class="d-flex align-items-center mb-3">
+                    <div class="user-avatar me-3">
+                        <span>SM</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0">Sarah Miller</h6>
+                        <small class="text-muted">
+                            🌟 Testimony
+                        </small>
+                    </div>
+                    <small class="text-muted">Mar 12</small>
+                </div>
+
+                <!-- Post Content -->
+                <p class="text-muted mb-3">God provided exactly what we needed this week! After months of prayer, my husband received a job offer that exceeds our expectations. God is faithful!</p>
+
+                <!-- Post Actions -->
+                <div class="d-flex justify-content-around post-actions">
+                    <button class="btn btn-sm text-gold">
+                        <i class="fas fa-heart me-1"></i> 24
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-comment me-1"></i> 8
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-share me-1"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="faith-card mb-4">
+            <div class="card-body p-4">
+                <!-- Post Header -->
+                <div class="d-flex align-items-center mb-3">
+                    <div class="user-avatar me-3">
+                        <span>MJ</span>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-0">Michael Johnson</h6>
+                        <small class="text-muted">
+                            ❓ Question
+                        </small>
+                    </div>
+                    <small class="text-muted">Mar 10</small>
+                </div>
+
+                <!-- Post Content -->
+                <p class="text-muted mb-3">Can anyone recommend a good study Bible for someone new to faith? I'd appreciate your suggestions!</p>
+
+                <!-- Post Actions -->
+                <div class="d-flex justify-content-around post-actions">
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-heart me-1"></i> 3
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-comment me-1"></i> 14
+                    </button>
+
+                    <button class="btn btn-sm text-muted">
+                        <i class="fas fa-share me-1"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal fade" id="createPostModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Share with Community 🙏</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="post" action="/Community/CreatePost">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <textarea class="form-control" name="Content" rows="4"
+                                      placeholder="What's on your heart?" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Post Type:</label>
+                            <div class="d-flex flex-wrap gap-2">
+                                <input type="radio" class="btn-check" name="Type" id="testimony" value="testimony" checked>
+                                <label class="btn btn-outline-gold" for="testimony">🌟 Testimony</label>
+
+                                <input type="radio" class="btn-check" name="Type" id="prayer" value="prayer">
+                                <label class="btn btn-outline-gold" for="prayer">🙏 Prayer</label>
+
+                                <input type="radio" class="btn-check" name="Type" id="question" value="question">
+                                <label class="btn btn-outline-gold" for="question">❓ Question</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-faith">Share</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

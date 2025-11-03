@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YolaH-Church - @ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --royal-blue: #000000;
+            --gold: #FFD700;
+            --light-blue: #1a1a1a;
+            --dark-blue: #0a0a0a;
+        }
+
+        body {
+            background: #000000 !important;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .bg-royal-blue {
+            background-color: var(--royal-blue) !important;
+        }
+
+        .bg-gold {
+            background-color: var(--gold) !important;
+        }
+
+        .bg-light-blue {
+            background-color: var(--light-blue) !important;
+        }
+
+        .text-royal-blue {
+            color: var(--royal-blue) !important;
+        }
+
+        .text-gold {
+            color: var(--gold) !important;
+        }
+
+        .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+            .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .btn-faith {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffed4a 100%);
+            color: #000000;
+            border: none;
+            font-weight: bold;
+            border-radius: 12px;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-faith:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+                color: #000000;
+            }
+
+        .nav-faith {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.1);
+        }
+
+        .bottom-nav {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-top: 3px solid var(--gold);
+            padding: 12px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(255, 215, 0, 0.1);
+        }
+
+            .bottom-nav a {
+                color: var(--gold) !important;
+                text-decoration: none;
+                flex: 1;
+                text-align: center;
+                transition: all 0.3s ease;
+            }
+
+                .bottom-nav a:hover {
+                    color: #ffed4a !important;
+                    transform: translateY(-2px);
+                }
+
+        .main-content {
+            padding-bottom: 80px;
+            background: #000000;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--gold) !important;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: var(--gold) !important;
+                transform: translateY(-1px);
+            }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+        }
+
+        .dropdown-item {
+            color: #ffffff !important;
+            transition: all 0.3s ease;
+        }
+
+            .dropdown-item:hover {
+                background: rgba(255, 215, 0, 0.2);
+                color: var(--gold) !important;
+            }
+
+        .alert-success {
+            background: rgba(100, 255, 100, 0.1);
+            border: 1px solid #51cf66;
+            color: #51cf66;
+            border-radius: 10px;
+        }
+
+        .alert-danger {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            border-radius: 10px;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark nav-faith">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                ⛪ YolaH-Church
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">🏠 Home</a>
+                    </li>
+
+                    <!-- TEMPORARY SETUP LINK -->
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Setup/CreateAdmin">
+                                ⚙️ Setup Admin
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Admin Link -->
+                    @if (User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("Pastor")))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                👑 Admin
+                            </a>
+                            <ul class="dropdown-menu">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><a class="dropdown-item" href="/Admin/Dashboard">📊 Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="/Admin/Users">👥 Users</a></li>
+                                }
+                                <li><a class="dropdown-item" href="/Admin/Sermons">📖 Sermons</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/Sermons/Add">➕ Add Sermon</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Success/Error Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
+                ✅ @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show m-3" role="alert">
+                ❌ @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav d-lg-none">
+        <div class="container">
+            <div class="d-flex justify-content-around">
+                <a href="/" class="d-flex flex-column align-items-center">
+                    <div class="fs-5">🏠</div>
+                    <small>Home</small>
+                </a>
+                <a href="/Events" class="d-flex flex-column align-items-center">
+                    <div class="fs-5">📅</div>
+                    <small>Events</small>
+                </a>
+                <a href="/Sermons" class="d-flex flex-column align-items-center">
+                    <div class="fs-5">📖</div>
+                    <small>Sermons</small>
+                </a>
+                <a href="/Prayer" class="d-flex flex-column align-items-center">
+                    <div class="fs-5">🙏</div>
+                    <small>Prayer</small>
+                </a>
+                <a href="/Profile" class="d-flex flex-column align-items-center">
+                    <div class="fs-5">👤</div>
+                    <small>Profile</small>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

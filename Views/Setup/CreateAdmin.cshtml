@@ -1,0 +1,31 @@
+﻿@model FaithConnect.Web.Models.User
+@{
+    ViewData["Title"] = "Create Admin User";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="faith-card">
+                <div class="card-body text-center p-4">
+                    <div class="fs-1 mb-3">👑</div>
+                    <h1 class="text-royal-blue fw-bold mb-3">Create Admin User</h1>
+                    <p class="text-muted mb-4">This will create an admin user in the database if one doesn't already exist.</p>
+
+                    <form method="post" action="/Setup/CreateAdminUser">
+                        <button type="submit" class="btn btn-faith btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Create Admin User
+                        </button>
+                    </form>
+
+                    <div class="mt-4 p-3 bg-light-blue rounded">
+                        <p class="text-royal-blue fw-bold mb-2">After creating, login with:</p>
+                        <p class="mb-1"><strong>Email:</strong> pastor@gmail.com</p>
+                        <p class="mb-0"><strong>Password:</strong> Password1@@</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

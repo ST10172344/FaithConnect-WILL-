@@ -1,0 +1,120 @@
+/* FaithConnect Color Scheme */
+:root {
+    --royal-blue: #1e3a8a;
+    --gold: #d4af37;
+    --light-gold: #fef3c7;
+    --dark-blue: #1e40af;
+}
+
+/* Faith Cards */
+.faith-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.1);
+    transition: all 0.3s ease;
+}
+
+    .faith-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(30, 58, 138, 0.15);
+    }
+
+/* Buttons */
+.btn-faith {
+    background: linear-gradient(135deg, var(--royal-blue) 0%, var(--dark-blue) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-faith:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        color: white;
+    }
+
+.btn-outline-royal-blue {
+    border: 2px solid var(--royal-blue);
+    color: var(--royal-blue);
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-royal-blue:hover {
+        background: var(--royal-blue);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* Text Colors */
+.text-royal-blue {
+    color: var(--royal-blue) !important;
+}
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.bg-gold {
+    background-color: var(--gold) !important;
+}
+
+.bg-royal-blue {
+    background-color: var(--royal-blue) !important;
+}
+
+/* Form Styles */
+.form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+    .form-control:focus {
+        border-color: var(--royal-blue);
+        box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+/* Alert Styles */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-danger {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.alert-info {
+    background: rgba(30, 58, 138, 0.1);
+    color: var(--royal-blue);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .faith-card {
+        margin: 1rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+}

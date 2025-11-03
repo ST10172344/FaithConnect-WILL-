@@ -1,0 +1,353 @@
+﻿@model FaithConnect.Web.Models.ViewModels.PrayerViewModel
+@{
+    ViewData["Title"] = "Prayer Circle - YolaH-Church";
+}
+
+<style>
+    .prayer-page {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .prayer-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .prayer-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .prayer-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .prayer-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .prayer-page .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .prayer-page .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .prayer-page .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .prayer-page .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .prayer-page .nav-tabs {
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .prayer-page .nav-link {
+            color: #cccccc !important;
+            border: none !important;
+            background: transparent !important;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .prayer-page .nav-link.active {
+                color: #ffd700 !important;
+                background: rgba(255, 215, 0, 0.1) !important;
+                border-bottom: 3px solid #ffd700 !important;
+            }
+
+            .prayer-page .nav-link:hover {
+                color: #ffd700 !important;
+                background: rgba(255, 215, 0, 0.05) !important;
+            }
+
+        .prayer-page .prayer-actions {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .prayer-page .status-badge {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .prayer-page .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+        }
+
+        .prayer-page .form-control {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            color: #ffffff;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .prayer-page .form-control:focus {
+                background: rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+                color: #ffffff;
+                outline: none;
+            }
+
+        .prayer-page .form-check-input:checked {
+            background-color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .prayer-page .form-check-label {
+            color: #cccccc;
+        }
+</style>
+
+<div class="prayer-page">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-gold">Prayer Circle 🙏✨</h1>
+            <button type="button" class="btn-gold" data-bs-toggle="modal" data-bs-target="#submitPrayerModal">
+                ➕ Request Prayer
+            </button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item">
+                <a class="nav-link @(Model.SelectedTab == 0 ? "active" : "")"
+                   href="/Prayer?tab=0">Community Prayers 👥</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(Model.SelectedTab == 1 ? "active" : "")"
+                   href="/Prayer?tab=1">My Prayers 💝</a>
+            </li>
+        </ul>
+
+        <!-- Prayer Content -->
+        @if (Model.SelectedTab == 0)
+        {
+            <!-- Community Prayers -->
+            if (Model.CommunityPrayers.Any())
+            {
+                foreach (var prayer in Model.CommunityPrayers)
+                {
+                    <div class="faith-card mb-4">
+                        <div class="card-body">
+                            <!-- Prayer Header -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-gold me-2">👤</span>
+                                    <h6 class="fw-bold text-gold mb-0">@prayer.UserName</h6>
+                                </div>
+                                <small class="text-light">📅 @prayer.Timestamp.ToString("MMM dd, yyyy")</small>
+                            </div>
+
+                            <!-- Prayer Content -->
+                            <p class="text-light mb-3">@prayer.Content</p>
+
+                            <!-- Prayer Actions -->
+                            <div class="prayer-actions">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-light">🙏 @prayer.PrayerCount souls prayed</small>
+                                    <form method="post" action="/Prayer/PrayForRequest">
+                                        <input type="hidden" name="prayerId" value="@prayer.Id" />
+                                        <button type="submit" class="btn-outline-gold btn-sm">
+                                            🙌 I Prayed
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="faith-card text-center py-5">
+                    <div class="fs-1 mb-3">🙏</div>
+                    <h4 class="text-gold">No prayer requests yet</h4>
+                    <p class="text-light">Be the first to share a prayer request with our spiritual family</p>
+                    <button type="button" class="btn-gold mt-3" data-bs-toggle="modal" data-bs-target="#submitPrayerModal">
+                        Share Your Prayer
+                    </button>
+                </div>
+            }
+        }
+        else
+        {
+            <!-- My Prayers -->
+            if (Model.MyPrayers.Any())
+            {
+                foreach (var prayer in Model.MyPrayers)
+                {
+                    <div class="faith-card mb-4">
+                        <div class="card-body">
+                            <!-- Prayer Header -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-gold me-2">👤</span>
+                                    <h6 class="fw-bold text-gold mb-0">@prayer.UserName</h6>
+                                </div>
+                                <small class="text-light">📅 @prayer.Timestamp.ToString("MMM dd, yyyy")</small>
+                            </div>
+
+                            <!-- Prayer Content -->
+                            <p class="text-light mb-3">@prayer.Content</p>
+
+                            <!-- Prayer Actions & Status -->
+                            <div class="prayer-actions">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-light">🙏 @prayer.PrayerCount souls prayed</small>
+                                    <form method="post" action="/Prayer/PrayForRequest">
+                                        <input type="hidden" name="prayerId" value="@prayer.Id" />
+                                        <button type="submit" class="btn-outline-gold btn-sm">
+                                            🙌 I Prayed
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Status for user's own prayers -->
+                            @if (prayer.Status != "approved")
+                            {
+                                <div class="mt-3">
+                                    <span class="status-badge">
+                                        Status: @(prayer.Status == "pending" ? "⏳ Pending" : "✅ Approved")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="faith-card text-center py-5">
+                    <div class="fs-1 mb-3">📝</div>
+                    <h4 class="text-gold">No prayers shared yet</h4>
+                    <p class="text-light">Share your first prayer request with our spiritual family</p>
+                    <button type="button" class="btn-gold mt-3" data-bs-toggle="modal" data-bs-target="#submitPrayerModal">
+                        Share Your Prayer
+                    </button>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<!-- Submit Prayer Modal -->
+<div class="modal fade" id="submitPrayerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-gold">Share Your Prayer 🙏✨</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="/Prayer/SubmitPrayer">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="Content" rows="4"
+                                  placeholder="What would you like our spiritual family to pray for? Share your heart... 💝" required></textarea>
+                    </div>
+
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="IsAnonymous" id="isAnonymous">
+                        <label class="form-check-label text-light" for="isAnonymous">
+                            🕊️ Submit anonymously
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-outline-gold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-gold">Submit Prayer 🙌</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add prayer count animation
+        const prayButtons = document.querySelectorAll('form[action="/Prayer/PrayForRequest"] button');
+        prayButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const form = this.closest('form');
+                const prayerCount = this.closest('.prayer-actions').querySelector('small');
+
+                // Show immediate feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '✨ Praying...';
+                this.disabled = true;
+
+                // Simulate prayer count update
+                setTimeout(() => {
+                    const currentCount = parseInt(prayerCount.textContent.match(/\d+/)[0]);
+                    prayerCount.textContent = `🙏 ${currentCount + 1} souls prayed`;
+                    this.innerHTML = '✅ Prayed';
+
+                    // Show confirmation
+                    showNotification('🙏 Your prayer has been added! May God bless you.');
+                }, 1000);
+            });
+        });
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ffd700;
+                color: #000;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    });
+</script>

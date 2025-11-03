@@ -1,0 +1,798 @@
+﻿@model FaithConnect.Web.Models.ViewModels.HomeViewModel
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "YolaH-Church - Spiritual Home";
+}
+
+<!-- DEBUG INFO - REMOVE AFTER TESTING -->
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="debug-section">
+        <h6>🛠️ System Check</h6>
+        <div class="debug-grid">
+            <span class="debug-item">Authenticated: @User.Identity.IsAuthenticated</span>
+            <span class="debug-item">User: @User.Identity.Name</span>
+            <span class="debug-item">Admin: @User.IsInRole("Admin")</span>
+            <span class="debug-item">Pastor: @User.IsInRole("Pastor")</span>
+            <span class="debug-item">
+                Roles:
+                @foreach (var claim in User.Claims.Where(c => c.Type == ClaimTypes.Role))
+                {
+                    <em>@claim.Value</em>
+                }
+            </span>
+        </div>
+    </div>
+}
+
+<div class="spiritual-container">
+    <!-- Header Banner with Spiritual Theme -->
+    <div class="welcome-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h1 class="welcome-title">
+                    <span class="welcome-emoji">🕊️</span>
+                    Blessed to see you, @(Model?.CurrentUser?.Name ?? "Beloved")!
+                    <span class="welcome-emoji">✨</span>
+                </h1>
+                <p class="welcome-subtitle">YolaH-Church Service - Your Spiritual Sanctuary</p>
+                <div class="verse-of-day">
+                    <p class="verse-text">"The Lord is my shepherd, I lack nothing." - Psalm 23:1</p>
+                    <span class="verse-emoji">📖</span>
+                </div>
+            </div>
+            <div class="banner-stats">
+                <div class="stat-card">
+                    <div class="stat-emoji">🙏</div>
+                    <div class="stat-info">
+                        <h3>Daily Prayer</h3>
+                        <p>Spiritual Guidance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spiritual Quick Access -->
+    <div class="quick-access-grid">
+        <h2 class="section-title">🛣️ Spiritual Pathways</h2>
+        <div class="pathways-container">
+            <div class="pathway-card" onclick="location.href='/Sermons'">
+                <div class="pathway-icon">📢</div>
+                <h3>Divine Messages</h3>
+                <p>Inspiring Sermons ✨</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+
+            <div class="pathway-card" onclick="location.href='/Prayer'">
+                <div class="pathway-icon">💫</div>
+                <h3>Prayer Circle</h3>
+                <p>Share & Pray 🙌</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+
+            <div class="pathway-card" onclick="location.href='/Events'">
+                <div class="pathway-icon">🤝</div>
+                <h3>Church Events</h3>
+                <p>Connect & Grow 🌱</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+
+            <div class="pathway-card" onclick="location.href='/Bible'">
+                <div class="pathway-icon">🕯️</div>
+                <h3>Sacred Texts</h3>
+                <p>Daily Wisdom 📚</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+
+            <div class="pathway-card" onclick="location.href='/Give'">
+                <div class="pathway-icon">❤️</div>
+                <h3>Blessings Give</h3>
+                <p>Support Ministry 💝</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+
+            <div class="pathway-card" onclick="location.href='/Community'">
+                <div class="pathway-icon">👥</div>
+                <h3>Faith Family</h3>
+                <p>Community 🙏</p>
+                <div class="pathway-arrow">➡️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="main-content-grid">
+        <!-- Left Column - Spiritual Events -->
+        <div class="content-column">
+            <div class="section-header">
+                <h2>📅 Upcoming Spiritual Gatherings</h2>
+                <button class="view-all-btn" onclick="location.href='/Events'">See All 👀</button>
+            </div>
+
+            @if (Model?.UpcomingEvents?.Any() == true)
+            {
+                <div class="events-timeline">
+                    @foreach (var eventItem in Model.UpcomingEvents.Take(3))
+                    {
+                        <div class="event-card">
+                            <div class="event-date">
+                                <span class="date-emoji">📌</span>
+                                <span class="date-text">@eventItem.FormattedDate</span>
+                            </div>
+                            <div class="event-content">
+                                <h4>@eventItem.Title</h4>
+                                <p class="event-location">📍 @eventItem.Location</p>
+                                <p class="event-desc">@eventItem.Description</p>
+                                <div class="event-footer">
+                                    <span class="attendees">👥 @eventItem.Attendees.Count souls attending</span>
+                                    @if (eventItem.IsUpcoming)
+                                    {
+                                        <button class="rsvp-btn" onclick="rsvpToEvent('@eventItem.Id')">
+                                            Join Gathering 🙏
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-emoji">⏳</div>
+                    <h4>No gatherings scheduled</h4>
+                    <p>New spiritual events coming soon!</p>
+                </div>
+            }
+        </div>
+
+        <!-- Right Column - Recent Sermons & Updates -->
+        <div class="content-column">
+            <div class="section-header">
+                <h2>🎤 Recent Divine Messages</h2>
+                <button class="view-all-btn" onclick="location.href='/Sermons'">Explore All 🔍</button>
+            </div>
+
+            @if (Model?.RecentSermons?.Any() == true)
+            {
+                <div class="sermons-list">
+                    @foreach (var sermon in Model.RecentSermons.Take(2))
+                    {
+                        <div class="sermon-card">
+                            <div class="sermon-header">
+                                <h4>@sermon.Title</h4>
+                                <span class="sermon-emoji">⚡</span>
+                            </div>
+                            <p class="sermon-preacher">👨‍🏫 By @sermon.Preacher</p>
+                            <p class="sermon-desc">@sermon.Description</p>
+                            <div class="sermon-meta">
+                                <span class="meta-item">📅 @sermon.Date.ToString("MMM dd")</span>
+                                <span class="meta-item">⏱️ @sermon.Duration</span>
+                            </div>
+                            <div class="sermon-actions">
+                                <button class="action-btn watch-btn" onclick="watchSermon('@sermon.Id')">
+                                    🎥 Watch Message
+                                </button>
+                                <button class="action-btn download-btn" onclick="downloadSermon('@sermon.Id')">
+                                    📥 Save
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-emoji">🎤</div>
+                    <h4>No messages yet</h4>
+                    <p>Inspirational sermons coming soon!</p>
+                </div>
+            }
+
+            <!-- Daily Inspiration -->
+            <div class="inspiration-section">
+                <h3>💝 Daily Inspiration</h3>
+                <div class="inspiration-card">
+                    <p class="inspiration-text">
+                        "Faith is taking the first step even when you don't see the whole staircase."
+                    </p>
+                    <div class="inspiration-footer">
+                        <span class="inspiration-author">- Martin Luther King Jr.</span>
+                        <span class="inspiration-emoji">🕊️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to deepen your spiritual journey? 🌟</h2>
+            <p>Join our community and grow in faith together</p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="location.href='/Auth/Register'">Become Member 🤝</button>
+                <button class="cta-btn secondary" onclick="location.href='/Events'">Join Events 📍</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* All your existing CSS remains the same */
+    .spiritual-container {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+        min-height: 100vh;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ... rest of your CSS remains unchanged ... */
+</style>
+
+<script>
+    function rsvpToEvent(eventId) {
+        // Implementation for RSVP functionality
+        console.log('RSVP to event:', eventId);
+        // Add your RSVP logic here
+    }
+
+    function watchSermon(sermonId) {
+        // Redirect to watch sermon page
+        window.location.href = '/Sermons/Watch/' + sermonId;
+    }
+
+    function downloadSermon(sermonId) {
+        // Implementation for downloading sermons
+        console.log('Download sermon:', sermonId);
+        // Add your download logic here
+    }
+</script>
+
+<style>
+    /* Base Styles */
+    .spiritual-container {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+        min-height: 100vh;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Welcome Banner */
+    .welcome-banner {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border-bottom: 3px solid #ffd700;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+    }
+
+    .banner-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        align-items: center;
+        padding: 0 1rem;
+    }
+
+    .welcome-title {
+        font-size: 2.5rem;
+        color: #ffd700;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
+    }
+
+    .welcome-emoji {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .welcome-subtitle {
+        color: #cccccc;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .verse-of-day {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(255, 215, 0, 0.1);
+        padding: 1rem;
+        border-radius: 10px;
+        border-left: 4px solid #ffd700;
+    }
+
+    .verse-text {
+        color: #ffd700;
+        font-style: italic;
+        margin: 0;
+    }
+
+    /* Quick Access Grid */
+    .quick-access-grid {
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        padding: 0 1rem;
+    }
+
+    .section-title {
+        color: #ffd700;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .pathways-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .pathway-card {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border: 2px solid #ffd700;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .pathway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+            border-color: #ffed4a;
+        }
+
+    .pathway-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .pathway-card h3 {
+        color: #ffd700;
+        margin-bottom: 0.5rem;
+    }
+
+    .pathway-card p {
+        color: #cccccc;
+        margin-bottom: 1rem;
+    }
+
+    .pathway-arrow {
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .pathway-card:hover .pathway-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Main Content Grid */
+    .main-content-grid {
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .content-column {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+        .section-header h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+        }
+
+    .view-all-btn {
+        background: transparent;
+        border: 2px solid #ffd700;
+        color: #ffd700;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .view-all-btn:hover {
+            background: #ffd700;
+            color: #000;
+        }
+
+    /* Event Cards */
+    .events-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .event-card {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border: 1px solid #ffd700;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .event-card:hover {
+            transform: translateX(5px);
+            border-color: #ffed4a;
+        }
+
+    .event-date {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .date-emoji {
+        color: #ffd700;
+    }
+
+    .date-text {
+        color: #cccccc;
+        font-weight: bold;
+    }
+
+    .event-content h4 {
+        color: #ffd700;
+        margin-bottom: 0.5rem;
+    }
+
+    .event-location {
+        color: #cccccc;
+        margin-bottom: 0.5rem;
+    }
+
+    .event-desc {
+        color: #999999;
+        margin-bottom: 1rem;
+    }
+
+    .event-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .attendees {
+        color: #cccccc;
+        font-size: 0.9rem;
+    }
+
+    .rsvp-btn {
+        background: #ffd700;
+        color: #000;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+        .rsvp-btn:hover {
+            background: #ffed4a;
+            transform: scale(1.05);
+        }
+
+    /* Sermon Cards */
+    .sermons-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .sermon-card {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border: 1px solid #ffd700;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+        .sermon-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.1);
+        }
+
+    .sermon-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+        .sermon-header h4 {
+            color: #ffd700;
+            margin: 0;
+            flex: 1;
+        }
+
+    .sermon-emoji {
+        font-size: 1.5rem;
+    }
+
+    .sermon-preacher {
+        color: #cccccc;
+        margin-bottom: 0.5rem;
+    }
+
+    .sermon-desc {
+        color: #999999;
+        margin-bottom: 1rem;
+    }
+
+    .sermon-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .meta-item {
+        color: #cccccc;
+        font-size: 0.9rem;
+    }
+
+    .sermon-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 0.5rem 1rem;
+        border: 1px solid #ffd700;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .watch-btn {
+        background: #ffd700;
+        color: #000;
+        font-weight: bold;
+    }
+
+        .watch-btn:hover {
+            background: #ffed4a;
+        }
+
+    .download-btn {
+        background: transparent;
+        color: #ffd700;
+    }
+
+        .download-btn:hover {
+            background: #ffd700;
+            color: #000;
+        }
+
+    /* Inspiration Section */
+    .inspiration-section {
+        margin-top: 2rem;
+    }
+
+        .inspiration-section h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+    .inspiration-card {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border: 1px solid #ffd700;
+        border-radius: 12px;
+        padding: 1.5rem;
+    }
+
+    .inspiration-text {
+        color: #ffd700;
+        font-style: italic;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .inspiration-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .inspiration-author {
+        color: #cccccc;
+        font-size: 0.9rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border-top: 3px solid #ffd700;
+        padding: 3rem 0;
+        margin-top: 3rem;
+    }
+
+    .cta-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 1rem;
+    }
+
+        .cta-content h2 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            color: #cccccc;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .cta-btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .cta-btn.primary {
+            background: #ffd700;
+            color: #000;
+        }
+
+            .cta-btn.primary:hover {
+                background: #ffed4a;
+                transform: scale(1.05);
+            }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+            .cta-btn.secondary:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+    /* Empty States */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border: 2px dashed #ffd700;
+        border-radius: 12px;
+    }
+
+    .empty-emoji {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h4 {
+        color: #ffd700;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #cccccc;
+    }
+
+    /* Debug Section */
+    .debug-section {
+        background: #1a1a1a;
+        border: 2px solid #ff6b6b;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem;
+        color: #ff6b6b;
+    }
+
+        .debug-section h6 {
+            margin: 0 0 1rem 0;
+            font-size: 1rem;
+        }
+
+    .debug-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .debug-item {
+        background: #2d2d2d;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .banner-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .main-content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pathways-container {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .event-footer {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .sermon-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<script>
+    function rsvpToEvent(eventId) {
+        // Implementation for RSVP functionality
+        console.log('RSVP to event:', eventId);
+        // Add your RSVP logic here
+    }
+
+    function watchSermon(sermonId) {
+        // Implementation for watching sermons
+        console.log('Watch sermon:', sermonId);
+        // Add your watch logic here
+    }
+</script>

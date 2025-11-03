@@ -1,0 +1,323 @@
+﻿@model FaithConnect.Web.Models.Sermon
+@{
+    ViewData["Title"] = Model.Title + " - YolaH-Church";
+}
+
+<style>
+    .watch-sermon-page {
+        background: #000000;
+        color: #ffffff;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+        .watch-sermon-page .faith-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+        }
+
+            .watch-sermon-page .faith-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+                border-color: #ffed4a;
+            }
+
+        .watch-sermon-page .text-gold {
+            color: #ffd700 !important;
+        }
+
+        .watch-sermon-page .text-light {
+            color: #cccccc !important;
+        }
+
+        .watch-sermon-page .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4a 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .watch-sermon-page .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            }
+
+        .watch-sermon-page .btn-outline-gold {
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+            .watch-sermon-page .btn-outline-gold:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .watch-sermon-page .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .watch-sermon-page .btn-danger:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            }
+
+        .watch-sermon-page .share-btn {
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            background: transparent;
+            border-radius: 8px;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .watch-sermon-page .share-btn:hover {
+                background: #ffd700;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .watch-sermon-page .video-container {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ffd700;
+        }
+
+        .watch-sermon-page .meta-item {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #ffd700;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+</style>
+
+<div class="watch-sermon-page">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- YouTube Player -->
+                <div class="faith-card mb-4">
+                    <div class="card-body p-0">
+                        <div class="video-container">
+                            @if (!string.IsNullOrEmpty(Model.YouTubeVideoId))
+                            {
+                                <iframe src="https://www.youtube.com/embed/@Model.YouTubeVideoId?autoplay=1"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen
+                                        style="width: 100%; height: 400px;">
+                                </iframe>
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center justify-content-center" style="height: 400px; background: rgba(255, 215, 0, 0.1);">
+                                    <div class="text-center">
+                                        <span class="text-gold fs-1 mb-3">📺</span>
+                                        <p class="text-gold">Divine message video not available</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sermon Details -->
+                <div class="faith-card">
+                    <div class="card-body">
+                        <h1 class="fw-bold text-gold">@Model.Title</h1>
+                        <p class="text-light">by @Model.Preacher 👨‍🏫</p>
+
+                        <div class="d-flex flex-wrap gap-3 mb-3">
+                            <span class="meta-item">
+                                📅 @Model.Date.ToString("MMM dd, yyyy")
+                            </span>
+                            <span class="meta-item">
+                                ⏰ @Model.Duration
+                            </span>
+                            <span class="meta-item">
+                                👀 @Model.ViewCount views
+                            </span>
+                            @if (!string.IsNullOrEmpty(Model.Series))
+                            {
+                                <span class="meta-item">
+                                    📚 @Model.Series
+                                </span>
+                            }
+                        </div>
+
+                        <p class="text-light">@Model.Description</p>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-2 mt-4 flex-wrap">
+                            <a href="/Sermons" class="btn-outline-gold text-decoration-none">
+                                ↩️ Back to Messages
+                            </a>
+                            @if (User.IsInRole("Admin") || User.IsInRole("Pastor"))
+                            {
+                                <a href="/Sermons/Edit/@Model.Id" class="btn-gold text-decoration-none">
+                                    ✏️ Edit Message
+                                </a>
+                                <form method="post" action="/Sermons/Delete/@Model.Id"
+                                      onsubmit="return confirm('Are you sure you want to delete this divine message? This cannot be undone.')">
+                                    <button type="submit" class="btn-danger">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Related Sermons -->
+                <div class="faith-card">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gold mb-3">Related Messages 🔗</h5>
+                        <div class="text-center py-3">
+                            <span class="text-gold fs-1 mb-2">📖</span>
+                            <p class="text-light">More spiritual messages from this series coming soon ✨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Sermon -->
+                <div class="faith-card mt-4">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gold mb-3">Share This Message 🌟</h5>
+                        <p class="text-light small mb-3">Spread spiritual wisdom with others</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="share-btn" onclick="shareOnFacebook()">
+                                📘
+                            </button>
+                            <button class="share-btn" onclick="shareOnTwitter()">
+                                🐦
+                            </button>
+                            <button class="share-btn" onclick="shareOnWhatsApp()">
+                                💬
+                            </button>
+                            <button class="share-btn" onclick="copyLink()">
+                                🔗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="faith-card mt-4">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-gold mb-3">Quick Actions ⚡</h5>
+                        <div class="d-grid gap-2">
+                            <a href="/Sermons/Download/@Model.Id" class="btn-outline-gold text-decoration-none text-center">
+                                📥 Download Audio
+                            </a>
+                            <button class="btn-outline-gold" onclick="addToFavorites()">
+                                💖 Save to Favorites
+                            </button>
+                            <button class="btn-outline-gold" onclick="takeNotes()">
+                                📝 Take Notes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            showNotification('🔗 Link copied to clipboard!');
+        }
+
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareOnTwitter() {
+            const text = encodeURIComponent('Check out this inspiring divine message from YolaH-Church!');
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareOnWhatsApp() {
+            const text = encodeURIComponent('Check out this inspiring divine message from YolaH-Church: ' + window.location.href);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function addToFavorites() {
+            showNotification('💖 Message added to your favorites!');
+            // In a real app, you would make an API call here
+        }
+
+        function takeNotes() {
+            const notes = prompt('Take notes for this divine message:');
+            if (notes) {
+                showNotification('📝 Notes saved successfully!');
+                // In a real app, you would save these notes to a database
+            }
+        }
+
+        function showNotification(message) {
+            // Create a temporary notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #ffd700;
+                color: #000;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Auto-play video when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Track viewing time (simplified)
+            let startTime = Date.now();
+            window.addEventListener('beforeunload', function() {
+                const viewTime = Math.round((Date.now() - startTime) / 1000);
+                console.log(`User watched for ${viewTime} seconds`);
+                // In a real app, you would send this data to your analytics
+            });
+        });
+    </script>
+}
